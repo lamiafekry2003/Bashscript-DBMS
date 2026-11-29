@@ -1,8 +1,11 @@
+# Names: letters, numbers, underscore. Must start with a letter.
 is_valid_name()
 {
     [[ "$1" =~ ^[a-zA-Z][a-zA-Z0-9_]*$ ]]
 }
 
+# validate_value TYPE VALUE  -> returns 0 if ok, 1 if not
+validate_value()
 {
     local type="$1"
     local value="$2"
