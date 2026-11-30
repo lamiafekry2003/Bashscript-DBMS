@@ -16,7 +16,8 @@ main_menu()
         case $choice in
         1) create_database ;;
         2) list_database ;;
-        3) if connect_database;
+        3) 
+           if connect_database;
            then
                 database_menu
                 CURRENT_DB=""
