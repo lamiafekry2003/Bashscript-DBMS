@@ -3,7 +3,7 @@ main_menu()
   while true
   do
     echo "================================"
-        echo "       Welcome to USFDBMS"
+        echo "       Welcome to DBMS"
         echo "================================"
         echo "1. Create Database"
         echo "2. List Databases"
