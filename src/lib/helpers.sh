@@ -7,7 +7,6 @@ check_connection()
     fi
 }
 
-
 ask_table()
 {
     read -r -p "Enter table name: " TABLE_NAME
