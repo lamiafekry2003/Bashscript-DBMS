@@ -14,6 +14,7 @@ select_record()
 
     local cols=""
     local header=""
+    local selected_cols=()
 
     if [[ -z "$input" ]]; then
         for ((k = 1; k <= ${#COL_NAMES[@]}; k++)); do input="$input $k"; done
@@ -25,6 +26,17 @@ select_record()
             echo "Error: invalid column number."
             return 1
         fi
+    # Check for duplicate columns
+    for existing in "${selected_cols[@]}"
+    do
+        if [[ "$existing" == "$n" ]]; then
+            echo "Error: duplicate column selection."
+            return 1
+        fi
+    done
+    # Store selected column
+    selected_cols+=("$n")
+    # Build columns and header
         cols="${cols}${cols:+,}${n}"
         header="${header}${header:+|}${COL_NAMES[$((n - 1))]}"
     done
