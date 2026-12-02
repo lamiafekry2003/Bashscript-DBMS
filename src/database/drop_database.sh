@@ -14,17 +14,16 @@ drop_database()
 
     read -r -p "Are you sure you want to delete '$db_name'? (y/n): " confirm
 
-    if [[ "$confirm" == "y"  "$confirm" == "Y" ]]; then
-    if rm -r -- "$DATABASES_DIR/$db_name"; then
-        echo "Database deleted."
-    else
-        echo "Error: failed to delete database."
-    fi
-
-elif [[ "$confirm" == "n"  "$confirm" == "N" ]]; then
-    echo "Cancelled."
-
-else
-    echo "Invalid choice. Please enter y or n."
-fi
+        case "$confirm" in
+        y|Y)
+            rm -r -- "$DATABASES_DIR/$db_name"
+            echo "Database deleted."
+            ;;
+        n|N)
+            echo "Cancelled."
+            ;;
+        *)
+            echo "Invalid choice. Please enter y or n."
+            ;;
+    esac
 } 
