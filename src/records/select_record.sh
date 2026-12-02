@@ -37,9 +37,17 @@ select_record()
 
     read -r -p "Use WHERE? (y/n): " use_where
 
-    if [[ "$use_where" == "y" || "$use_where" == "Y" ]]; then
+    case "$use_where" in
+    y|Y)
         ask_condition || return 1
-    fi
+        ;;
+    n|N)
+        ;;
+    *)
+        echo "Error: enter y or n."
+        return 1
+        ;;
+    esac
 
     # ---- get rows (awk) ----
     rows=$(awk -F'|' -v cols="$cols" -v i="$COND_IDX" -v op="$COND_OP" -v v="$COND_VAL" -v t="$COND_TYPE" \
