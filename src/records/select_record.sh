@@ -1,0 +1,85 @@
+select_record()
+{
+    check_connection || return 1
+    ask_table || return 1
+
+    # ---- choose columns ----
+    echo "Columns:"
+    for ((k = 0; k < ${#COL_NAMES[@]}; k++))
+    do
+        echo "$((k + 1)). ${COL_NAMES[$k]}"
+    done
+
+    read -r -p "Column numbers separated by space (Enter = all): " input
+
+    local cols=""
+    local header=""
+
+    if [[ -z "$input" ]]; then
+        for ((k = 1; k <= ${#COL_NAMES[@]}; k++)); do input="$input $k"; done
+    fi
+
+    for n in $input
+    do
+        if [[ ! "$n" =~ ^[0-9]+$ ]] || (( n < 1 || n > ${#COL_NAMES[@]} )); then
+            echo "Error: invalid column number."
+            return 1
+        fi
+        cols="${cols}${cols:+,}${n}"
+        header="${header}${header:+|}${COL_NAMES[$((n - 1))]}"
+    done
+
+    # ---- optional WHERE ----
+    COND_IDX=0
+    COND_OP=""
+    COND_VAL=""
+    COND_TYPE=""
+
+    read -r -p "Use WHERE? (y/n): " use_where
+
+    if [[ "$use_where" == "y" || "$use_where" == "Y" ]]; then
+        ask_condition || return 1
+    fi
+
+    # ---- get rows (awk) ----
+    rows=$(awk -F'|' -v cols="$cols" -v i="$COND_IDX" -v op="$COND_OP" -v v="$COND_VAL" -v t="$COND_TYPE" \
+        "$AWK_MATCH"'
+        BEGIN { n = split(cols, c, ",") }
+        {
+            if (i > 0 && !matches($i, op, v, t)) next
+            line = ""
+            for (k = 1; k <= n; k++) line = line (k > 1 ? "|" : "") $(c[k])
+            print line
+        }' "$TABLE_PATH/data")
+
+    if [[ -z "$rows" ]]; then
+        echo "No records found."
+        return
+    fi
+
+    # ---- print as a nice table (header + separator + rows) ----
+    echo
+    printf "%s\n%s\n" "$header" "$rows" | awk -F'|' '
+    {
+        for (i = 1; i <= NF; i++) {
+            cell[NR, i] = $i
+            if (length($i) > width[i]) width[i] = length($i)
+        }
+        if (NF > cols) cols = NF
+        total = NR
+    }
+    END {
+        for (r = 1; r <= total; r++) {
+            line = ""
+            for (i = 1; i <= cols; i++) line = line sprintf("%-" width[i] "s   ", cell[r, i])
+            print line
+            if (r == 1) {
+                sep = line
+                gsub(/[^ ]/, "-", sep)
+                print sep
+            }
+        }
+    }'
+    echo
+    echo "($(echo "$rows" | wc -l) row(s))"
+}
