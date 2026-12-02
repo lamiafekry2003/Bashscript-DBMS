@@ -62,6 +62,11 @@ select_record()
     esac
 
     # ---- get rows (awk) ----
+     # ----Check if data file exists ----
+    if [[ ! -f "$TABLE_PATH/data" ]]; then
+     echo "Error: data file not found."
+     return 1
+    fi
     rows=$(awk -F'|' -v cols="$cols" -v i="$COND_IDX" -v op="$COND_OP" -v v="$COND_VAL" -v t="$COND_TYPE" \
         "$AWK_MATCH"'
         BEGIN { n = split(cols, c, ",") }
