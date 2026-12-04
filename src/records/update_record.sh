@@ -10,12 +10,12 @@ update_record()
     local count
     local duplicate
     local temp_file
+    local chosen
+    local col_items
+    local k
 
-    # ---- which rows ----
-    echo "Which rows to update?"
     ask_condition || return 1
 
-    # ---- find matching records ----
     count=$(awk -F'|' \
         -v i="$COND_IDX" \
         -v op="$COND_OP" \
@@ -24,46 +24,74 @@ update_record()
         "$AWK_MATCH"'matches($i, op, v, t) { n++ }
         END { print n + 0 }' "$TABLE_PATH/data")
 
-    if [[ "$count" -eq 0 ]]; then
-        echo "No matching records."
+    if [[ "$count" -eq 0 ]]
+    then
+        gui_info "No matching records."
         return 1
     fi
 
-    echo "Found $count matching record(s)."
+    col_items=$(IFS='@'; echo "${COL_NAMES[*]}")
 
-    # ---- which column to change ----
-    echo "Columns: ${COL_NAMES[*]}"
-    read -r -p "Column to update: " set_name
+    chosen=$(yad_window --form --width=480 \
+        --text="Found <b>$count</b> matching record(s).\nChoose the column to update." \
+        --separator=$'\n' \
+        --item-separator="@" \
+        --field="Column:CB" "$col_items" \
+        --button="Next!gtk-ok:0" \
+        --button="Cancel!gtk-cancel:1") || return 1
+
+    set_name=$(echo "$chosen" | sed -n '1p')
+    set_name="${set_name%%|}"
 
     for ((k = 0; k < ${#COL_NAMES[@]}; k++))
     do
-        if [[ "${COL_NAMES[$k]}" == "$set_name" ]]; then
+        if [[ "${COL_NAMES[$k]}" == "$set_name" ]]
+        then
             set_idx=$((k + 1))
             set_type="${COL_TYPES[$k]}"
             break
         fi
     done
 
-    if [[ $set_idx -eq 0 ]]; then
-        echo "Error: column does not exist."
+    if [[ $set_idx -eq 0 ]]
+    then
+        gui_error "Column does not exist."
         return 1
     fi
 
-    # ---- enter and validate new value ----
-    read -r -p "New value ($set_type): " new_value
+    if [[ "$set_type" == "DATE" ]]
+    then
+        chosen=$(yad_window --form --width=480 \
+            --text="New value for <b>$set_name</b> ($set_type)" \
+            --separator=$'\n' \
+            --field="New value:DT" "" \
+            --button="Update!gtk-ok:0" \
+            --button="Cancel!gtk-cancel:1") || return 1
+    else
+        chosen=$(yad_window --form --width=480 \
+            --text="New value for <b>$set_name</b> ($set_type)" \
+            --separator=$'\n' \
+            --field="New value:" "" \
+            --button="Update!gtk-ok:0" \
+            --button="Cancel!gtk-cancel:1") || return 1
+    fi
 
-    if [[ "$new_value" == *"|"* ]]; then
-        echo "Error: value cannot contain |."
+    new_value=$(echo "$chosen" | sed -n '1p')
+    new_value="${new_value%%|}"
+
+    if [[ "$new_value" == *"|"* ]]
+    then
+        gui_error "Value cannot contain |."
         return 1
     fi
 
-    validate_value "$set_type" "$new_value" || return 1
+    gui_validate_value "$set_type" "$new_value" || return 1
 
-    # ---- primary key checks ----
-    if [[ $set_idx -eq $PK_INDEX ]]; then
-
-        if [[ "$count" -gt 1 ]]; then
-            echo "Error: cannot give the same primary key to multiple records."
+    if [[ $set_idx -eq $PK_INDEX ]]
+    then
+        if [[ "$count" -gt 1 ]]
+        then
+            gui_error "Cannot give the same primary key to multiple records."
             return 1
         fi
 
@@ -80,13 +108,18 @@ update_record()
             }
             END { print found + 0 }' "$TABLE_PATH/data")
 
-        if [[ "$duplicate" -eq 1 ]]; then
-            echo "Error: primary key already exists."
+        if [[ "$duplicate" -eq 1 ]]
+        then
+            gui_error "Primary key already exists."
             return 1
         fi
     fi
 
-    # ---- do the update ----
+    gui_confirm "Update <b>$count</b> record(s) in <b>$TABLE_NAME</b>?" || {
+        gui_info "Update cancelled."
+        return 1
+    }
+
     temp_file="$TABLE_PATH/data.tmp"
 
     if ! awk -F'|' \
@@ -103,21 +136,19 @@ update_record()
                 $s = nv
 
             print
-        }' "$TABLE_PATH/data" > "$temp_file"; then
-
+        }' "$TABLE_PATH/data" > "$temp_file"
+    then
         rm -f "$temp_file"
-        echo "Error: update failed."
+        gui_error "Update failed."
         return 1
     fi
 
-    if ! mv -- "$temp_file" "$TABLE_PATH/data"; then
+    if ! mv -- "$temp_file" "$TABLE_PATH/data"
+    then
         rm -f "$temp_file"
-        echo "Error: could not save updated records."
+        gui_error "Could not save updated records."
         return 1
     fi
 
-    echo "$count record(s) updated successfully."
+    gui_info "$count record(s) updated successfully."
 }
-
-
-
