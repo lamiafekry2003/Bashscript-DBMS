@@ -30,9 +30,7 @@ create_table()
         return 1
     fi
 
-       count=$(gui_entry "How many columns should <b>$table_name</b> have? (1 to 15)" "Columns") || return 1
-
-       count=$(gui_entry "How many columns should <b>$table_name</b> have? (1 to 15)" "Columns") || return 1
+    count=$(gui_entry "How many columns should <b>$table_name</b> have? (1 to 15)" "Columns") || return 1
 
     if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] || (( count > 15 ))
     then
