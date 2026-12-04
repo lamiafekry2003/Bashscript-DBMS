@@ -7,7 +7,7 @@ main_menu()
         collect_databases
 
         choice=$(gui_menu \
-            "$(gui_header "USFDBMS" "Database management workspace - ${#DB_LIST[@]} database(s)")" \
+            "$(gui_header "DBMS" "Database management workspace - ${#DB_LIST[@]} database(s)")" \
             "$SCRIPT_DIR/src/theme/cat.png" "Open!go-next:0" "Exit!application-exit:1" \
             document-new "Create Database" "Start a new database" \
             drive-multidisk "List Databases" "Browse saved databases" \
