@@ -1,32 +1,49 @@
 main_menu()
 {
-  while true
-  do
-    echo "================================"
-        echo "       Welcome to DBMS"
-        echo "================================"
-        echo "1. Create Database"
-        echo "2. List Databases"
-        echo "3. Connect To Database"
-        echo "4. Drop Database"
-        echo "5. Exit"
-        echo "================================"
-        
-        read -r -p "Enter your choice: " choice
-        case $choice in
-        1) create_database ;;
-        2) list_database ;;
-        3) 
-           if connect_database;
-           then
-                database_menu
-                CURRENT_DB=""
-           fi
-           ;;
-        4) drop_database ;;
-        5) echo "Goodbye!"; exit 0 ;;
-        *) echo "Invalid choice!" ;;
-   esac
-   echo
- done
+    local choice
+
+    while true
+    do
+        collect_databases
+
+        choice=$(gui_menu \
+            "$(gui_header "USFDBMS" "Database management workspace - ${#DB_LIST[@]} database(s)")" \
+            "$SCRIPT_DIR/src/theme/cat.png" "Open!go-next:0" "Exit!application-exit:1" \
+            document-new "Create Database" "Start a new database" \
+            drive-multidisk "List Databases" "Browse saved databases" \
+            folder-open "Connect to Database" "Open a database and manage its tables" \
+            user-trash "Drop Database" "Permanently remove a database" \
+            application-exit "Exit" "Close USFDBMS")
+
+        case $? in
+            1|252)
+                exit 0
+                ;;
+            0)
+                choice="${choice%%|}"
+                choice="${choice//$'\n'/}"
+                case "$choice" in
+                    "Create Database")
+                        create_database
+                        ;;
+                    "List Databases")
+                        list_database
+                        ;;
+                    "Connect to Database")
+                        if connect_database
+                        then
+                            database_menu
+                            CURRENT_DB=""
+                        fi
+                        ;;
+                    "Drop Database")
+                        drop_database
+                        ;;
+                    "Exit")
+                        exit 0
+                        ;;
+                esac
+                ;;
+        esac
+    done
 }

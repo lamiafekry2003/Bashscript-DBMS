@@ -1,34 +1,42 @@
 database_menu()
 {
+    local db_label
+    local choice
+
+    db_label=$(basename "$CURRENT_DB")
+
     while true
     do
-        echo "================================"
-        echo " Database: $(basename "$CURRENT_DB")"
-        echo "================================"
-        echo "1. Create Table"
-        echo "2. List Tables"
-        echo "3. Drop Table"
-        echo "4. Insert Into Table"
-        echo "5. Select From Table"
-        echo "6. Delete From Table"
-        echo "7. Update Table"
-        echo "8. Back To Main Menu"
-        echo "================================"
+        collect_tables
 
-        read -r -p "Enter your choice: " choice
+        choice=$(gui_menu \
+            "$(gui_header "$db_label" "Database workspace - ${#TABLE_LIST[@]} table(s)")" \
+            "$SCRIPT_DIR/src/theme/cat.png" "Open!go-next:0" "Disconnect!go-previous:1" \
+            document-new "Create Table" "Define columns, types, and a primary key" \
+            x-office-spreadsheet "List Tables" "Browse tables in this database" \
+            user-trash "Drop Table" "Permanently remove a table" \
+            list-add "Insert Record" "Add a new row" \
+            edit-find "Select Records" "Search and view rows" \
+            edit-delete "Delete Records" "Remove rows that match a condition" \
+            accessories-text-editor "Update Records" "Change values in matching rows")
 
-        case $choice in
-            1) create_table ;;
-            2) list_tables ;;
-            3) drop_table ;;
-            4) insert_record ;;
-            5) select_record ;;
-            6) delete_record ;;
-            7) update_record ;;
-            8) return ;;
-            *) echo "Invalid choice!" ;;
+        case $? in
+            1|252)
+                return
+                ;;
+            0)
+                choice="${choice%%|}"
+                choice="${choice//$'\n'/}"
+                case "$choice" in
+                    "Create Table")      create_table ;;
+                    "List Tables")       list_tables ;;
+                    "Drop Table")        drop_table ;;
+                    "Insert Record")     insert_record ;;
+                    "Select Records")    select_record ;;
+                    "Delete Records")    delete_record ;;
+                    "Update Records")    update_record ;;
+                esac
+                ;;
         esac
-
-        echo
     done
 }
