@@ -30,20 +30,12 @@ create_table()
         return 1
     fi
 
-    # :NUM is a spin box. Format: start!min..max!step
-    chosen=$(yad_window --form --width=460 \
-        --text="How many columns should <b>$table_name</b> have?" \
-        --field="Number of columns:NUM" "2!1..15!1" \
-        --button="Next:0" \
-        --button="Cancel:1") || return 1
+       count=$(gui_entry "How many columns should <b>$table_name</b> have? (1 to 15)" "Columns") || return 1
 
-    count="${chosen%%|*}"
-    count="${count%%.*}"
-
-    # Older YAD versions may not support :NUM. Ask with a text box instead.
-    if [[ ! "$count" =~ ^[1-9][0-9]*$ ]]
+    if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] || (( count > 15 ))
     then
-        count=$(gui_entry "Enter the number of columns (1 to 15)." "Columns") || return 1
+        gui_error "Number of columns must be a number from 1 to 15."
+        return 1
     fi
 
     if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] || (( count > 15 ))
