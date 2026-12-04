@@ -32,7 +32,7 @@ yad_window()
     yad --center --borders=18 --title="$title" \
         --window-icon=drive-harddisk \
         --date-format=%Y-%m-%d \
-        --image="$SCRIPT_DIR/src/theme/base-small.jpg" \
+        --image="$SCRIPT_DIR/src/theme/cat-small.png" \
         "$@"
 }
 
