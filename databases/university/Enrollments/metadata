@@ -1,0 +1,4 @@
+enrollment_id INT PRIMARY_KEY
+student_id INT NONE
+course_id INT NONE
+grade INT NONE

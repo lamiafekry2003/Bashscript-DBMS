@@ -1,0 +1,5 @@
+student_id INT PRIMARY_KEY
+name VARCHAR NONE
+email VARCHAR NONE
+age INT NONE
+phone INT NONE

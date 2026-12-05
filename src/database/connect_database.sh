@@ -10,7 +10,7 @@ connect_database()
         return 1
     fi
 
-    db_name=$(gui_pick_one "Select a database to open:" "Database" "${DB_LIST[@]}") || return 1
+    db_name=$(gui_pick_one "Select a database to connect:" "Database" "${DB_LIST[@]}") || return 1
 
     if ! is_valid_name "$db_name" || [[ ! -d "$DATABASES_DIR/$db_name" ]]
     then

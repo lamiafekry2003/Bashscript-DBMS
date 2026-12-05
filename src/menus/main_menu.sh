@@ -13,7 +13,7 @@ main_menu()
             drive-multidisk "List Databases" "Browse saved databases" \
             folder-open "Connect to Database" "Open a database and manage its tables" \
             user-trash "Drop Database" "Permanently remove a database" \
-            application-exit "Exit" "Close USFDBMS")
+            application-exit "Exit" "Close Bash-DBMS")
 
         case $? in
             1|252)

@@ -1,0 +1,3 @@
+course_id INT PRIMARY_KEY
+course_name VARCHAR NONE
+hours INT NONE

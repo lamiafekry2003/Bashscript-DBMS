@@ -1,0 +1,2 @@
+dept_id INT PRIMARY_KEY
+dept_name VARCHAR NONE
