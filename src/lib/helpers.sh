@@ -7,7 +7,6 @@ check_connection()
     fi
 }
 
-# Fill DB_LIST with the names of all databases.
 collect_databases()
 {
     DB_LIST=()
@@ -21,7 +20,6 @@ collect_databases()
     done
 }
 
-# Fill TABLE_LIST with the names of tables in the connected database.
 collect_tables()
 {
     TABLE_LIST=()
@@ -35,7 +33,7 @@ collect_tables()
     done
 }
 
-# Read metadata into COL_NAMES, COL_TYPES and PK_INDEX.
+
 load_table_metadata()
 {
     TABLE_NAME="$1"
@@ -59,7 +57,6 @@ load_table_metadata()
     done < "$TABLE_PATH/metadata"
 }
 
-# Ask the user to pick a table, then load its metadata.
 ask_table()
 {
     collect_tables
@@ -79,9 +76,7 @@ ask_table()
     load_table_metadata "$TABLE_NAME"
 }
 
-# Ask for a WHERE condition using combo boxes (not typed symbols).
-# YAD combo boxes use a special item separator, so we use words
-# like "equals" instead of "=" and "!=" (because "!" is YAD's default separator).
+
 ask_condition()
 {
     local col_items
@@ -91,13 +86,10 @@ ask_condition()
     local op_label
     local k
 
-    # Join column names with @ for a YAD combo box
+  
     col_items=$(IFS='@'; echo "${COL_NAMES[*]}")
 
-    # --form        several fields in one window
-    # --separator   character between field values in the result
-    # --item-separator  character between combo-box choices
-    # --field=Name:CB   combo box (drop-down list)
+ 
     chosen=$(yad_window --form --width=460 \
         --text="Which column do you want to use?" \
         --separator=$'\n' \
@@ -129,7 +121,7 @@ ask_condition()
         op_items="equals@not equals@greater than@less than@greater or equal@less or equal"
     fi
 
-    # DATE columns get a calendar field (:DT). Other types get a normal text field.
+   
     if [[ "$COND_TYPE" == "DATE" ]]; then
         chosen=$(yad_window --form --width=460 \
             --date-format=%Y-%m-%d \
@@ -151,7 +143,7 @@ ask_condition()
             --button="Cancel!gtk-cancel:1") || return 1
     fi
 
-    # Two lines: operator label, then value
+
     op_label=$(echo "$chosen" | sed -n '1p')
     COND_VAL=$(echo "$chosen" | sed -n '2p')
     COND_OP=$(operator_from_label "$op_label")
