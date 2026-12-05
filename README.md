@@ -1,8 +1,8 @@
 # Bash DBMS
 
-A database management system I wrote in pure Bash, with a GUI built on [YAD](https://github.com/v1cont/yad) (Yet Another Dialog).
+A database management system  wrote in Bash, with a GUI built on [YAD] (Yet Another Dialog).
 
-There is no real database engine behind it. A database is a folder, a table is a folder inside it, and the rows live in a plain text file. Everything else (validation, primary keys, WHERE conditions, updates, deletes) is done with Bash, `awk` and the file system.
+ A database is a folder, a table is a folder inside it, and the rows live in a plain text file. Everything else (validation, primary keys, WHERE conditions, updates, deletes) is done with Bash, `awk` and the file system.
 
 I started this as a terminal project and later moved the whole thing to YAD windows, because typing table names and operators in a terminal got annoying fast and it was too easy to make mistakes. With the GUI most choices are picked from lists and drop-downs, so a lot of bad input never reaches the code in the first place.
 
@@ -186,11 +186,11 @@ joined DATE NONE
 **`data`** holds the rows, one per line, with the fields in the same order as `metadata` and separated by `|`.
 
 ```
-1|Youssef|2024-03-01
-2|Lamia|2024-05-17
+1|Youssef|2026-26-01
+2|Lamia|2026-05-17
 ```
 
-Because it's all plain text you can open these files in any editor and see exactly what the program did. That helped me a lot while testing.
+
 
 ## How it works inside
 
@@ -304,39 +304,4 @@ src/
 
 One function per file, and the file is named after the function. If you want to add a feature, you add a file in the right folder and a row in the menu, and `main.sh` picks it up on its own.
 
-## Troubleshooting
 
-**`yad: command not found`**
-YAD isn't installed. See [Requirements](#requirements).
-
-**`cannot open display` or no window shows up**
-YAD needs a graphical session. It won't work over plain SSH or in a terminal-only server. Run it from a desktop session, or use `ssh -X` if you need it remotely.
-
-**`Permission denied` when running `./main.sh`**
-Run `chmod +x main.sh`, or start it with `bash main.sh`.
-
-**Valid dates are rejected**
-The date check uses GNU `date -d`. On systems that don't have GNU date (macOS for example) it will reject every date.
-
-**The windows look plain**
-The theme needs GTK 3. On older YAD builds that use GTK 2, the CSS is ignored and you get the default look. Everything still works.
-
-## Limitations
-
-These are things I knowingly left out to keep the project in Bash:
-
-- One condition per query, no `AND` / `OR`
-- No NULL values
-- No joins, indexes, or foreign keys
-- No transactions, and no locking if two copies of the app edit the same table at the same time
-- Every operation reads the whole `data` file, so it's fine for small tables and gets slow on big ones
-- `|` can't be used inside values
-- A table can't be changed after it's created (no adding or removing columns)
-
-## What I'd add next
-
-- `AND` / `OR` in conditions
-- Sorting the select result by a column
-- Alter table (add, rename or drop a column)
-- Export a table to CSV
-- A terminal mode for machines without a desktop
