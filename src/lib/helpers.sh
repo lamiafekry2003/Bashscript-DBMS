@@ -104,8 +104,8 @@ ask_condition()
     COND_IDX=0
     for ((k = 0; k < ${#COL_NAMES[@]}; k++))
     do
-        if [[ "${COL_NAMES[$k]}" == "$cname" ]]; then
-            COND_IDX=$((k + 1))
+        if [[ "${COL_NAMES[$k]}" == "$cname" ]]; then 
+            COND_IDX=$((k + 1)) 
             COND_TYPE="${COL_TYPES[$k]}"
         fi
     done
