@@ -95,8 +95,8 @@ ask_condition()
         --separator=$'\n' \
         --item-separator="@" \
         --field="Column:CB" "$col_items" \
-        --button="Next!gtk-ok:0" \
-        --button="Cancel!gtk-cancel:1") || return 1
+        --button="Next!:0" \
+        --button="Cancel!:1") || return 1
 
     cname=$(echo "$chosen" | sed -n '1p')
     cname="${cname%%|}"
