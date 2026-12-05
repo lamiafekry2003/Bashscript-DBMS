@@ -6,9 +6,12 @@
 APP_NAME="BASH-DBMS"
 
 # Colors used in Pango markup across all windows
-COLOR_ACCENT="#4338ca"
-COLOR_DANGER="#dc2626"
-COLOR_MUTED="#6b7280"
+COLOR_ACCENT="#6041C8"
+COLOR_ACCENT_DARK="#4D30A8"
+COLOR_DANGER="#DC3545"
+COLOR_SUCCESS="#24966D"
+COLOR_MUTED="#77738A"
+COLOR_TEXT="#25213D"
 
 # Shared look for every window.
 #   --center         put the window in the middle of the screen (good for VMs)
@@ -61,7 +64,7 @@ gui_menu()
         shift 3
     done
 
-    yad_window --list --width=560 --height=$(( 190 + ${#rows[@]} / 3 * 40 )) \
+    yad_window --list --width=580 --height=$(( 190 + ${#rows[@]} / 3 * 40 )) \
         --image="$image" \
         --image-on-top \
         --text="$header" \

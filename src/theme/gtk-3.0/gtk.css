@@ -1,76 +1,91 @@
-/* BashDBMS colors (GTK 3 CSS). yad_window loads this for every window. */
+
+/* BashDBMS Brand Theme - GTK 3 CSS */
 
 window {
-    background-color: #f4f6fb;
-    color: #1f2937;
+    background-color: #F7F7FC;
+    color: #25213D;
 }
 
+/* Content areas */
 scrolledwindow {
-    border: 1px solid #dfe3ee;
+    border: 1px solid #E5E0F5;
     border-radius: 10px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
 }
 
 treeview.view {
-    background-color: #ffffff;
-    color: #1f2937;
+    background-color: #FFFFFF;
+    color: #25213D;
 }
 
 treeview.view:hover {
-    background-color: #f5f7ff;
+    background-color: #F8F5FF;
 }
 
+/* Selected database / menu item */
 treeview.view:selected,
 treeview.view:selected:focus {
-    background-color: #e0e7ff;
-    color: #1e1b4b;
+    background-color: #EAE3FF;
+    color: #382477;
 }
 
 treeview.view.separator {
-    color: #eef1f6;
+    color: #EEEAF7;
 }
 
+/* Table headers */
 treeview.view header button {
-    background: #eef2ff;
-    color: #3730a3;
+    background: #F0EBFF;
+    color: #6041C8;
     font-weight: bold;
     border: none;
-    border-bottom: 1px solid #dfe3ee;
+    border-bottom: 1px solid #E5E0F5;
 }
 
+/* Input fields */
 entry, combobox button, spinbutton {
-    background: #ffffff;
-    color: #1f2937;
-    border: 1px solid #cfd5e3;
+    background: #FFFFFF;
+    color: #25213D;
+    border: 1px solid #D9D2EA;
     border-radius: 8px;
     min-height: 30px;
 }
 
 entry:focus, spinbutton:focus {
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18);
+    border-color: #6041C8;
+    box-shadow: 0 0 0 2px rgba(96, 65, 200, 0.18);
 }
 
+/* Buttons */
 button {
-    background: #ffffff;
-    color: #374151;
-    border: 1px solid #cfd5e3;
+    background: #FFFFFF;
+    color: #382F55;
+    border: 1px solid #D9D2EA;
     border-radius: 8px;
     padding: 4px 14px;
     box-shadow: none;
     text-shadow: none;
+    
 }
 
 button:hover {
-    background: #f1f3fa;
+    background: #F0EBFF;
+    color: #6041C8;
 }
-
+buttonbox button{
+    margin-top:10px;
+}
+/* Primary button */
 buttonbox button:first-child {
-    background: #4f46e5;
-    color: #ffffff;
-    border-color: #4338ca;
+    background: #6041C8;
+    color: #FFFFFF;
+    border-color: #5133B0;
+    margin-right:8px;
+    
 }
 
 buttonbox button:first-child:hover {
-    background: #4338ca;
+    background: #4D30A8;
 }
+
+
