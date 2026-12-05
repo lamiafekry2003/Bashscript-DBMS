@@ -157,27 +157,8 @@ The app is split into three layers. The GUI only shows windows and returns what 
 
 ### Menu flow
 
-```mermaid
-flowchart LR
-    MM[Main Menu] --> CDB[Create Database]
-    MM --> LDB[List Databases]
-    MM --> CON[Connect to Database]
-    MM --> DDB[Drop Database]
-    MM --> EX[Exit]
+   <img width="841" height="607" alt="bash-dbms-diagram (2) drawio" src="https://github.com/user-attachments/assets/9ef62c15-ba4f-4442-9978-6d1325dcfcb9" />
 
-    CON -->|connected| DM[Database Menu]
-
-    DM --> CT[Create Table]
-    DM --> LT[List Tables]
-    DM --> DT[Drop Table]
-    DM --> IR[Insert Record]
-    DM --> SR[Select Records]
-    DM --> UR[Update Records]
-    DM --> DR[Delete Records]
-    DM --> DC[Disconnect]
-
-    DC -.->|back| MM
-```
 
 The editable version of both diagrams is in [`docs/bash-dbms-diagram.drawio`](docs/bash-dbms-diagram.drawio). Open it with [draw.io](https://app.diagrams.net).
 
