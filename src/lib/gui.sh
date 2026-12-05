@@ -7,7 +7,6 @@ APP_NAME="BASH-DBMS"
 
 # Colors used in Pango markup across all windows
 COLOR_ACCENT="#6041C8"
-COLOR_ACCENT_DARK="#4D30A8"
 COLOR_DANGER="#DC3545"
 COLOR_SUCCESS="#24966D"
 COLOR_MUTED="#77738A"
@@ -88,7 +87,7 @@ gui_error()
 {
     yad_window --error --width=460 \
         --text="<span size='large' weight='bold' foreground='$COLOR_DANGER'>Something went wrong</span>\n\n$1" \
-        --button="OK!gtk-ok:0"
+        --button="OK!:0"
 }
 
 # Friendly success / information window.
@@ -96,7 +95,7 @@ gui_info()
 {
     yad_window --info --width=460 \
         --text="$1" \
-        --button="OK!gtk-ok:0"
+        --button="OK!:0"
 }
 
 # Yes / No question. Returns 0 if the user clicks Yes.
@@ -104,8 +103,8 @@ gui_confirm()
 {
     yad_window --question --width=460 \
         --text="<span size='large' weight='bold'>Please confirm</span>\n\n$1" \
-        --button="Yes!gtk-yes:0" \
-        --button="No!gtk-no:1"
+        --button="Yes!:0" \
+        --button="No!:1"
 }
 
 # One-line text input. Prints the typed text.
@@ -120,8 +119,8 @@ gui_entry()
     result=$(yad_window --entry --width=460 \
         --text="$message" \
         --entry-label="$label" \
-        --button="OK!gtk-ok:0" \
-        --button="Cancel!gtk-cancel:1") || return 1
+        --button="OK!:0" \
+        --button="Cancel!cancel:1") || return 1
 
     result="${result%%|}"
     printf '%s' "$result"
@@ -150,8 +149,8 @@ gui_pick_one()
         --column="$column_title" \
         --print-column=1 \
         --separator="" \
-        --button="Select!gtk-ok:0" \
-        --button="Cancel!gtk-cancel:1" \
+        --button="Select!:0" \
+        --button="Cancel!:1" \
         "$@") || return 1
 
     result="${result%%|}"
@@ -177,7 +176,7 @@ gui_show_list()
         --grid-lines=hor \
         --column="$column_title" \
         --no-selection \
-        --button="Close!gtk-ok:0" \
+        --button="Close!:0" \
         "$@"
 }
 
@@ -201,7 +200,7 @@ gui_show_table()
         --grid-lines=both \
         --expand-column=0 \
         --no-selection \
-        --button="Close!gtk-ok:0" \
+        --button="Close!:0" \
         "${yad_args[@]}" \
         "$@"
 }
