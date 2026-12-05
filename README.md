@@ -152,33 +152,8 @@ INT and FLOAT values are compared as numbers, so `10 > 9` works as expected. Eve
 
 The app is split into three layers. The GUI only shows windows and returns what the user picked, the logic layer checks the input and does the work, and the storage is just folders and text files.
 
-```mermaid
-flowchart LR
-    U((User)) -->|clicks / input| P
+<img width="872" height="451" alt="bash-dbmsArch drawio" src="https://github.com/user-attachments/assets/be4f9499-c3a6-49d1-8d7e-a1806c77a0be" />
 
-    subgraph P[Presentation layer - YAD GUI]
-        MM[main_menu.sh]
-        DM[db_menu.sh]
-        G[lib/gui.sh]
-    end
-
-    P -->|chosen action| L
-
-    subgraph L[Logic layer - Bash + awk]
-        M[main.sh]
-        D[database/]
-        T[table/]
-        R[records/]
-        H[lib/helpers.sh]
-        V[lib/validation.sh]
-    end
-
-    L -->|read / write files| S
-
-    subgraph S[Storage - file system]
-        DB[(databases/)] --> DBF["shop/ (database)"] --> TF["customers/ (table)"] --> F[metadata + data]
-    end
-```
 
 ### Menu flow
 
