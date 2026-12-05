@@ -130,8 +130,8 @@ ask_condition()
             --item-separator="@" \
             --field="Operator:CB" "$op_items" \
             --field="Value:DT" "" \
-            --button="OK!gtk-ok:0" \
-            --button="Cancel!gtk-cancel:1") || return 1
+            --button="OK!:0" \
+            --button="Cancel!:1") || return 1
     else
         chosen=$(yad_window --form --width=460 \
             --text="Condition for <b>$cname</b> ($COND_TYPE)" \
@@ -139,8 +139,8 @@ ask_condition()
             --item-separator="@" \
             --field="Operator:CB" "$op_items" \
             --field="Value:" "" \
-            --button="OK!gtk-ok:0" \
-            --button="Cancel!gtk-cancel:1") || return 1
+            --button="OK!:0" \
+            --button="Cancel!:1") || return 1
     fi
 
 
