@@ -1,4 +1,4 @@
-
+# this file contain chk_conn(db) & collect_db_and_tables & retrieve metadata-choose condition 
 check_connection()
 {
     if [[ -z "$CURRENT_DB" ]]; then
@@ -57,7 +57,7 @@ load_table_metadata()
     done < "$TABLE_PATH/metadata"
 }
 
-ask_table()
+ask_table() # retrieve table name from collect taable then use load_tsble_metadata
 {
     collect_tables
 
