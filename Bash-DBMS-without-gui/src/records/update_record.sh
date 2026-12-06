@@ -11,11 +11,11 @@ update_record()
     local duplicate
     local temp_file
 
-    # ---- which rows ----
+    
     echo "Which rows to update?"
     ask_condition || return 1
 
-    # ---- find matching records ----
+    
     count=$(awk -F'|' \
         -v i="$COND_IDX" \
         -v op="$COND_OP" \
@@ -31,7 +31,7 @@ update_record()
 
     echo "Found $count matching record(s)."
 
-    # ---- which column to change ----
+   
     echo "Columns: ${COL_NAMES[*]}"
     read -r -p "Column to update: " set_name
 
@@ -49,7 +49,7 @@ update_record()
         return 1
     fi
 
-    # ---- enter and validate new value ----
+    
     read -r -p "New value ($set_type): " new_value
 
     if [[ "$new_value" == *"|"* ]]; then
@@ -59,7 +59,7 @@ update_record()
 
     validate_value "$set_type" "$new_value" || return 1
 
-    # ---- primary key checks ----
+   
     if [[ $set_idx -eq $PK_INDEX ]]; then
 
         if [[ "$count" -gt 1 ]]; then
@@ -86,7 +86,7 @@ update_record()
         fi
     fi
 
-    # ---- do the update ----
+    
     temp_file="$TABLE_PATH/data.tmp"
 
     if ! awk -F'|' \
