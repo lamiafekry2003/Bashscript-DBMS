@@ -1,6 +1,5 @@
 # ==========================================
 #  YAD windows used by the whole program
-#  YAD = "Yet Another Dialog" (GTK windows from Bash)
 # ==========================================
 
 APP_NAME="BASH-DBMS"
@@ -188,6 +187,11 @@ gui_show_table()
     shift
     local yad_args=()
     local title
+    #check first if found COL_TITLES
+    if (( ${#COL_TITLES[@]} == 0 )); then
+    gui_error "No columns available to display."
+    return 1
+     fi
     local height=$(( 170 + $# / ${#COL_TITLES[@]} * 26 ))
 
     for title in "${COL_TITLES[@]}"
