@@ -8,6 +8,10 @@ I started this as a terminal project and later moved the whole thing to YAD wind
 
 ---
 
+
+https://github.com/user-attachments/assets/fc875b9e-21c5-4076-942a-82ba00027793
+
+
 ## Contents
 
 - [Requirements](#requirements)
