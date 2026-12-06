@@ -1,4 +1,0 @@
-id INT PRIMARY_KEY
-owner VARCHAR NONE
-balance FLOAT NONE
-opened DATE NONE
