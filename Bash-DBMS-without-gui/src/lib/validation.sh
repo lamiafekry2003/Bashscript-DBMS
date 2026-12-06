@@ -1,10 +1,10 @@
-# Names: letters, numbers, underscore. Must start with a letter.
+
 is_valid_name()
 {
-    [[ "$1" =~ ^[a-zA-Z][a-zA-Z0-9_]*$ ]]
+    [[ "$1" =~ ^[a-zA-Z][a-zA-Z0-9_]{0,63}$ ]]
 }
 
-# validate_value TYPE VALUE  -> returns 0 if ok, 1 if not
+
 validate_value()
 {
     local type="$1"
@@ -17,6 +17,11 @@ validate_value()
 
     if [[ "$value" == *"|"* ]]; then
         echo "Error: the character | is not allowed."
+        return 1
+    fi
+
+    if [[ "$value" == *"\\"* ]]; then
+        echo "Error: the character \\ is not allowed."
         return 1
     fi
 
