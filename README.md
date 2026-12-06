@@ -245,9 +245,11 @@ awk -F'|' ... "$AWK_MATCH"'!matches($i, op, v, t)' data > data.tmp
 
 All the values are passed with `awk -v`, never pasted into the awk code, so whatever the user types can't break the script.
 
+
+
 ### Insert
 
-All the fields are shown in one YAD form. The result comes back one value per line, gets read into an array, and each value is validated against its column type. For the primary key column, the existing keys are pulled out with `cut` and searched with `grep -Fxq` (exact, whole-line match, so `1` doesn't match `10`). If everything passes, the values are joined with `|` and appended to `data`.
+All the fields are shown in one YAD form. The result comes back one value per line, gets read into an array, and each value is validated against its column type. For the primary key column, `awk` goes through the `data` file and checks if any row already has the same key. It compares the same way update does, so numbers are compared as numbers: `07` and `7` count as the same key, and so do `7.0` and `7`. If everything passes, the values are joined with `|` and appended to `data`.
 
 ### Update
 
