@@ -27,10 +27,6 @@ https://github.com/user-attachments/assets/3ee4caba-a22b-4e4d-8da1-8230ae7817df
 - [How the data is stored](#how-the-data-is-stored)
 - [How it works inside](#how-it-works-inside)
 - [Project structure](#project-structure)
-- [Troubleshooting](#troubleshooting)
-- [Limitations](#limitations)
-- [What I'd add next](#what-id-add-next)
-
 ---
 
 ## Requirements
