@@ -8,8 +8,12 @@ I started this as a terminal project and later moved the whole thing to YAD wind
 
 ---
 
+https://github.com/user-attachments/assets/2503c602-e829-4f4e-a4d4-55053f9773c4
 
-https://github.com/user-attachments/assets/fc875b9e-21c5-4076-942a-82ba00027793
+
+https://github.com/user-attachments/assets/3ee4caba-a22b-4e4d-8da1-8230ae7817df
+
+
 
 
 ## Contents
