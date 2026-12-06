@@ -67,7 +67,7 @@ create_table()
         return 1
     fi
 
-   
+    # Everything is valid -> now create the files
     mkdir -- "$CURRENT_DB/$table_name"
     touch "$CURRENT_DB/$table_name/data"
 
