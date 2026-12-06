@@ -3,7 +3,7 @@ select_record()
     check_connection || return 1
     ask_table || return 1
 
-    # ---- choose columns ----
+    
     echo "Columns:"
     for ((k = 0; k < ${#COL_NAMES[@]}; k++))
     do
@@ -22,11 +22,11 @@ select_record()
 
     for n in $input
     do
-        if [[ ! "$n" =~ ^[0-9]+$ ]] || (( n < 1 || n > ${#COL_NAMES[@]} )); then
+        if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || (( n > ${#COL_NAMES[@]} )); then
             echo "Error: invalid column number."
             return 1
         fi
-    # Check for duplicate columns
+    
     for existing in "${selected_cols[@]}"
     do
         if [[ "$existing" == "$n" ]]; then
@@ -34,14 +34,14 @@ select_record()
             return 1
         fi
     done
-    # Store selected column
+    
     selected_cols+=("$n")
-    # Build columns and header
+    
         cols="${cols}${cols:+,}${n}"
         header="${header}${header:+|}${COL_NAMES[$((n - 1))]}"
     done
 
-    # ---- optional WHERE ----
+    
     COND_IDX=0
     COND_OP=""
     COND_VAL=""
@@ -61,8 +61,7 @@ select_record()
         ;;
     esac
 
-    # ---- get rows (awk) ----
-     # ----Check if data file exists ----
+   
     if [[ ! -f "$TABLE_PATH/data" ]]; then
      echo "Error: data file not found."
      return 1
