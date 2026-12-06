@@ -31,8 +31,7 @@ create_table()
     fi
 
     count=$(gui_entry "How many columns should <b>$table_name</b> have? (1 to 15)" "Columns") || return 1
-
-    if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] || (( count > 15 ))
+    if [[ ! "$count" =~ ^[1-9][0-9]?$ ]] || (( count > 15 ))
     then
         gui_error "Number of columns must be a number from 1 to 15."
         return 1
@@ -40,9 +39,7 @@ create_table()
 
     for ((i = 1; i <= count; i++))
     do
-        # :CB is a combo box (drop-down).
-        # --item-separator=@  so we can list INT@FLOAT@VARCHAR@DATE
-        # --separator=$'\n'   one field per line in the result
+       
         chosen=$(yad_window --form --width=480 \
             --text="Column <b>$i</b> of <b>$count</b>" \
             --separator=$'\n' \
