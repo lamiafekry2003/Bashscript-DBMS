@@ -19,8 +19,7 @@ insert_record()
             label="$label [Primary Key]"
         fi
 
-        # :DT is a calendar. Other types stay as normal text so
-        # the existing validate_value() rules still apply.
+       
         if [[ "${COL_TYPES[$k]}" == "DATE" ]]
         then
             yad_fields+=(--field="$label:DT" "")
@@ -51,8 +50,8 @@ insert_record()
 
         if (( k + 1 == PK_INDEX ))
         then
-            if cut -d'|' -f"$PK_INDEX" "$TABLE_PATH/data" | grep -Fxq -- "$value"
-            then
+           if awk -F'|' -v pk="$PK_INDEX" -v nv="$value" '$pk == nv { found = 1 } END { exit !found }' "$TABLE_PATH/data"
+             then
                 gui_error "Primary key <b>$value</b> already exists."
                 return 1
             fi
