@@ -253,7 +253,7 @@ All the fields are shown in one YAD form. The result comes back one value per li
 
 ### Update
 
-Update was the hardest part, mostly because of the primary key:
+
 
 - It counts the matching rows first, so it can tell you the number before changing anything.
 - If you're updating the primary key column and more than one row matches, it stops, since they would all end up with the same key.
