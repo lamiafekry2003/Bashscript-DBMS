@@ -4,7 +4,7 @@ A database management system  wrote in Bash, with a GUI built on [YAD] (Yet Anot
 
  A database is a folder, a table is a folder inside it, and the rows live in a plain text file. Everything else (validation, primary keys, WHERE conditions, updates, deletes) is done with Bash, `awk` and the file system.
 
-I started this as a terminal project and later moved the whole thing to YAD windows, because typing table names and operators in a terminal got annoying fast and it was too easy to make mistakes. With the GUI most choices are picked from lists and drop-downs, so a lot of bad input never reaches the code in the first place.
+I started this as a terminal project and later moved the whole thing to YAD windows,With the GUI most choices are picked from lists and drop-downs.
 
 ---
 
@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/3ee4caba-a22b-4e4d-8da1-8230ae7817df
 
 ## Requirements
 
-- Linux with a graphical desktop (GTK 3). It also works inside a VM.
+- Linux
 - Bash 4 or newer (the code uses arrays and `${var^^}`)
 - `yad`
 - `awk`
