@@ -17,8 +17,8 @@ create_table()
 
     read -r -p "Number of columns: " count
 
-    if [[ ! "$count" =~ ^[1-9][0-9]*$ ]]; then
-        echo "Error: number of columns must be a positive number."
+    if [[ ! "$count" =~ ^[1-9][0-9]?$ ]] || (( count > 15 )); then
+        echo "Error: number of columns must be a number from 1 to 15."
         return 1
     fi
 
@@ -67,7 +67,7 @@ create_table()
         return 1
     fi
 
-    # Everything is valid -> now create the files
+   
     mkdir -- "$CURRENT_DB/$table_name"
     touch "$CURRENT_DB/$table_name/data"
 
