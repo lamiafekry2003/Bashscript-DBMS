@@ -15,7 +15,7 @@ database_menu()
         echo "8. Back To Main Menu"
         echo "================================"
 
-        read -r -p "Enter your choice: " choice
+        read -r -p "Enter your choice: " choice || return
 
         case $choice in
             1) create_table ;;
