@@ -1,4 +1,4 @@
-# Names: letters, numbers, underscore. Must start with a letter.
+
 is_valid_name()
 {
     [[ "$1" =~ ^[a-zA-Z][a-zA-Z0-9_]*$ ]]
