@@ -12,7 +12,7 @@ main_menu()
         echo "5. Exit"
         echo "================================"
         
-        read -r -p "Enter your choice: " choice
+        read -r -p "Enter your choice: " choice || exit 0
         case $choice in
         1) create_database ;;
         2) list_database ;;
