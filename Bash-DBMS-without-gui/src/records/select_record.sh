@@ -82,7 +82,7 @@ select_record()
         return
     fi
 
-    # ---- print as a nice table (header + separator + rows) ----
+    
     echo
     printf "%s\n%s\n" "$header" "$rows" | awk -F'|' '
     {
