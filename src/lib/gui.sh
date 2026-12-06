@@ -1,6 +1,4 @@
-# ==========================================
-#  YAD windows used by the whole program
-# ==========================================
+
 
 APP_NAME="BASH-DBMS"
 
@@ -12,15 +10,13 @@ COLOR_MUTED="#77738A"
 COLOR_TEXT="#25213D"
 
 # Shared look for every window.
-#   --center         put the window in the middle of the screen (good for VMs)
+#   --center         put the window in the middle of the screen
 #   --borders        inner padding so text is not stuck to the edge
-#   --title          same title on every window (like a real app)
+#   --title          same title on every window 
 #   --window-icon    icon in the window title bar
-#   --date-format    YYYY-MM-DD for calendar fields
-#   --image          small cat on every window (a later --image in "$@" wins)
-# XDG_CONFIG_HOME makes GTK load src/theme/gtk-3.0/gtk.css (our colors)
-# for YAD windows only. The user's own desktop settings are not touched.
-# Extra arguments ("$@") are added by each helper below.
+#   --date-format    
+#   --image          
+
 yad_window()
 {
     local title="$APP_NAME"
@@ -37,7 +33,7 @@ yad_window()
         "$@"
 }
 
-# Big colored title with a smaller grey line under it.
+#  colored title with a smaller grey line under it.
 gui_header()
 {
     printf "<span size='x-large' weight='bold' foreground='%s'>%s</span>\n<span foreground='%s'>%s</span>" \
@@ -46,7 +42,7 @@ gui_header()
 
 # Launcher-style menu: icon + bold action + grey description on each row.
 #   gui_menu HEADER IMAGE OK_BUTTON BACK_BUTTON  icon action description ...
-# Column 2 (the plain action name) is hidden and is what gets printed.
+# Column 2  is hidden and is what gets printed.
 gui_menu()
 {
     local header="$1"
@@ -97,7 +93,7 @@ gui_info()
         --button="OK!:0"
 }
 
-# Yes / No question. Returns 0 if the user clicks Yes.
+# Yes / No question Returns 0 if the user clicks Yes.
 gui_confirm()
 {
     yad_window --question --width=460 \
@@ -157,8 +153,7 @@ gui_pick_one()
     printf '%s' "$result"
 }
 
-# Show a read-only list (no need to select a row).
-#   --no-selection   the user only reads the list
+
 gui_show_list()
 {
     local message="$1"
@@ -199,14 +194,13 @@ gui_show_table()
         yad_args+=(--column="$title")
     done
 
-    yad_window --list --width=720 --height=$(( height > 520 ? 520 : height )) \
+   printf '%s\n' "$@" | yad_window --list --width=720 --height=$(( height > 520 ? 520 : height )) \
         --text="$message" \
         --grid-lines=both \
         --expand-column=0 \
         --no-selection \
         --button="Close!:0" \
-        "${yad_args[@]}" \
-        "$@"
+        "${yad_args[@]}"
 }
 
 # Run the existing validate_value() function and show its error in a window.
